@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'); const calc=require('../calculator.js'); assert.equal(calc('2+3*4'),14); assert.equal(calc('8/2-3'),1); assert.equal(calc('-2+3'),1); assert.equal(calc('.5+.25'),.75); for (const s of ['2/0','2++3','alert(1)','1.2.3','2+']) assert.throws(()=>calc(s)); console.log('9 arithmetic cases passed');
