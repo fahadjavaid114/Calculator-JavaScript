@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .calculator {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 20px;
+            width: 280px;
+        }
+
+        #display {
+            background-color: #222;
+            color: white;
+            font-size: 50px;
+            text-align: left;
+            padding: 10px;
+            min-height: 60px;
+            margin-bottom: 5px; 
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #444; 
+            margin-bottom: 20px;    
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #444;
+            color: white;
+        }
+
+        .orange {
+            background-color: #ff9f0a;
+        }
+
+        button:active {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="calculator">
+        <div id="display"></div>
+        
+        <hr>
+
+        <div class="buttons">
+            <button class="orange">+</button>
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button class="orange">-</button>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button class="orange">*</button>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button class="orange">/</button>
+            <button>0</button>
+            <button>.</button>
+            <button>=</button>
+            <button class="orange">C</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        const buttons = document.querySelectorAll('button');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.innerText;
+
+                if (val === 'C') {
+                    display.innerText = ''; 
+                } 
+                else if (val === '=') {
+                    try {
+                        display.innerText = eval(display.innerText); 
+                    } catch {
+                        display.innerText = 'Error';
+                    }
+                } 
+                else {
+                    display.innerText += val; 
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
